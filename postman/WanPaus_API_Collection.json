@@ -1,0 +1,789 @@
+{
+  "info": {
+    "_postman_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+    "name": "WanPaus Payday Loans API",
+    "description": "API collection for testing the WanPaus Payday Loans application",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Admin Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\": \"shacco21@gmail.com\",\n    \"password\": \"adminPassword123!\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/admin/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "admin", "login"]
+            },
+            "description": "Login as an admin user"
+          },
+          "response": []
+        },
+        {
+          "name": "Admin Logout",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/admin/logout",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "admin", "logout"]
+            },
+            "description": "Logout admin user"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Current Admin",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/admin/me",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "admin", "me"]
+            },
+            "description": "Get current logged in admin user"
+          },
+          "response": []
+        },
+        {
+          "name": "Request Customer Login Link",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\": \"customer@example.com\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/customer/request-login-link",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "customer", "request-login-link"]
+            },
+            "description": "Request a one-time login link for a customer"
+          },
+          "response": []
+        },
+        {
+          "name": "Verify Customer Login Link",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/customer/verify-login-link?token=abc123&email=customer@example.com",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "customer", "verify-login-link"],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "abc123"
+                },
+                {
+                  "key": "email",
+                  "value": "customer@example.com"
+                }
+              ]
+            },
+            "description": "Verify a customer's one-time login link"
+          },
+          "response": []
+        },
+        {
+          "name": "Customer Logout",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/customer/logout",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "customer", "logout"]
+            },
+            "description": "Logout customer user"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Current Customer",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/customer/me",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "customer", "me"]
+            },
+            "description": "Get current logged in customer"
+          },
+          "response": []
+        }
+      ],
+      "description": "Authentication endpoints for admin and customer users"
+    },
+    {
+      "name": "Admin",
+      "item": [
+        {
+          "name": "Get All Admins",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin"]
+            },
+            "description": "Get all admin users (requires superadmin role)"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Admin",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"New Admin\",\n    \"email\": \"newadmin@example.com\",\n    \"password\": \"adminPassword123!\",\n    \"role\": \"admin\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/admin",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin"]
+            },
+            "description": "Create a new admin user (requires superadmin role)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Admin by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "adminId"
+                }
+              ]
+            },
+            "description": "Get admin user by ID"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Admin",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"Updated Admin Name\",\n    \"password\": \"newPassword123!\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "adminId"
+                }
+              ]
+            },
+            "description": "Update an admin user"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Admin",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "adminId"
+                }
+              ]
+            },
+            "description": "Delete an admin user (requires superadmin role)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Admin Audit Trail",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/:id/audit-trail",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", ":id", "audit-trail"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "adminId"
+                }
+              ]
+            },
+            "description": "Get audit trail for an admin user"
+          },
+          "response": []
+        },
+        {
+          "name": "Generate Weekly Report",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/reports/weekly",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", "reports", "weekly"]
+            },
+            "description": "Generate and send weekly report"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Dashboard Stats",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/dashboard/stats",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", "dashboard", "stats"]
+            },
+            "description": "Get dashboard statistics"
+          },
+          "response": []
+        }
+      ],
+      "description": "Admin management endpoints"
+    },
+    {
+      "name": "Customers",
+      "item": [
+        {
+          "name": "Get All Customers (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/customers/admin",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "customers", "admin"],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "John",
+                  "disabled": true
+                },
+                {
+                  "key": "email",
+                  "value": "john@example.com",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Get all customers (admin only)"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Customer (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"John Doe\",\n    \"email\": \"john@example.com\",\n    \"phone\": \"+675123456789\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/customers/admin",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "customers", "admin"]
+            },
+            "description": "Create a new customer (admin only)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Customer by ID (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/customers/admin/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "customers", "admin", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "customerId"
+                }
+              ]
+            },
+            "description": "Get customer by ID (admin only)"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Customer (Admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"John Smith\",\n    \"phone\": \"+675987654321\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/customers/admin/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "customers", "admin", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "customerId"
+                }
+              ]
+            },
+            "description": "Update a customer (admin only)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Customer Profile (Customer)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/customers/me",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "customers", "me"]
+            },
+            "description": "Get current customer's profile"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Customer Profile (Customer)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"phone\": \"+675123456789\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/customers/me",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "customers", "me"]
+            },
+            "description": "Update current customer's profile"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Customer Loans (Customer)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/customers/me/loans",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "customers", "me", "loans"]
+            },
+            "description": "Get current customer's loans"
+          },
+          "response": []
+        },
+        {
+          "name": "Apply for Loan (Customer)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"loanAmount\": 1000,\n    \"termWeeks\": 12,\n    \"purpose\": \"Home renovation\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/customers/me/apply-for-loan",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "customers", "me", "apply-for-loan"]
+            },
+            "description": "Apply for a new loan (customer)"
+          },
+          "response": []
+        }
+      ],
+      "description": "Customer management endpoints"
+    },
+    {
+      "name": "Loans",
+      "item": [
+        {
+          "name": "Get All Loans (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/loans/admin",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "loans", "admin"],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "Active",
+                  "disabled": true
+                },
+                {
+                  "key": "customerId",
+                  "value": "customerId",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Get all loans (admin only)"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Loan (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"customerId\": \"customerId\",\n    \"loanAmount\": 2000,\n    \"weeklyInterestRate\": 0.025,\n    \"termWeeks\": 12,\n    \"purpose\": \"Business expansion\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/loans/admin",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "loans", "admin"]
+            },
+            "description": "Create a new loan (admin only)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Loan by ID (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/loans/admin/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "loans", "admin", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "loanId"
+                }
+              ]
+            },
+            "description": "Get loan by ID (admin only)"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Loan Status (Admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"status\": \"Approved\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/loans/admin/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "loans", "admin", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "loanId"
+                }
+              ]
+            },
+            "description": "Update loan status (admin only)"
+          },
+          "response": []
+        },
+        {
+          "name": "Mark Missed Payment (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"period\": 3\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/loans/admin/:id/missed-payment",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "loans", "admin", ":id", "missed-payment"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "loanId"
+                }
+              ]
+            },
+            "description": "Mark a payment as missed (admin only)"
+          },
+          "response": []
+        },
+        {
+          "name": "Make Payment (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"amount\": 200,\n    \"type\": \"regular\",\n    \"notes\": \"Payment for week 3\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/loans/admin/:id/payment",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "loans", "admin", ":id", "payment"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "loanId"
+                }
+              ]
+            },
+            "description": "Make a payment on a loan (admin only)"
+          },
+          "response": []
+        },
+        {
+          "name": "Export Loan to Excel (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/loans/admin/:id/export/excel",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "loans", "admin", ":id", "export", "excel"],
+              "query": [
+                {
+                  "key": "includeCustomerInfo",
+                  "value": "true",
+                  "disabled": true
+                },
+                {
+                  "key": "includePayments",
+                  "value": "true",
+                  "disabled": true
+                },
+                {
+                  "key": "includeMissedPayments",
+                  "value": "true",
+                  "disabled": true
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "loanId"
+                }
+              ]
+            },
+            "description": "Export loan schedule to Excel (admin only)"
+          },
+          "response": []
+        },
+        {
+          "name": "Export Loan to PDF (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/loans/admin/:id/export/pdf",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "loans", "admin", ":id", "export", "pdf"],
+              "query": [
+                {
+                  "key": "includeCustomerInfo",
+                  "value": "true",
+                  "disabled": true
+                },
+                {
+                  "key": "includePayments",
+                  "value": "true",
+                  "disabled": true
+                },
+                {
+                  "key": "includeMissedPayments",
+                  "value": "true",
+                  "disabled": true
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "loanId"
+                }
+              ]
+            },
+            "description": "Export loan schedule to PDF (admin only)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Loan by ID (Customer)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/customers/me/loans/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "customers", "me", "loans", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "loanId"
+                }
+              ]
+            },
+            "description": "Get loan by ID (customer)"
+          },
+          "response": []
+        },
+        {
+          "name": "Make Payment (Customer)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"amount\": 200,\n    \"type\": \"regular\",\n    \"notes\": \"Payment for week 3\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/loans/customer/:id/payment",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "loans", "customer", ":id", "payment"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "loanId"
+                }
+              ]
+            },
+            "description": "Make a payment on a loan (customer)"
+          },
+          "response": []
+        }
+      ],
+      "description": "Loan management endpoints"
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [""]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [""]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000",
+      "type": "string"
+    }
+  ]
+}
+
